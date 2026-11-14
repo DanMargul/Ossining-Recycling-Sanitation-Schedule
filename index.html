@@ -51,7 +51,7 @@
       "name": "How do I know which sanitation zone I am in for the Village of Ossining?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "You can find out which sanitation zone you reside in by checking the official Village of Ossining website's sanitation and recycling maps."
+        "text": "Type your street into the zone finder at ossining.info, or tap it on the map there. Zone 1 covers downtown and the streets near the river; Zone 2 covers most of the east side. Wolden Road is split between the two zones by house number."
       }
     }
   ]
@@ -59,8 +59,13 @@
 </script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ossining Sanitation Calendar</title>
-<meta name="description" content="Subscribe to your Village of Ossining collection schedule, or print the calendar.">
+<title>Ossining Garbage &amp; Recycling Pickup Schedule – Zones 1 &amp; 2</title>
+<meta name="description" content="Garbage, recycling, yard waste and bulk pickup days for the Village of Ossining, NY. Look up your zone by street and add pickups to your calendar.">
+<link rel="canonical" href="https://www.ossining.info/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.ossining.info/">
+<meta property="og:title" content="Ossining Garbage &amp; Recycling Pickup Schedule">
+<meta property="og:description" content="This week's pickups for Zone 1 and Zone 2, a street-by-street zone finder, and calendar feeds.">
 <style>
   :root {
     --garbage: rgb(170,170,170);
@@ -350,6 +355,37 @@
   .verdict button { padding: .2rem .6rem; margin-left: .3rem; font-size: .9rem; }
 
   .fine { font-size: .85rem; margin: .75rem 0 0; max-width: 34rem; }
+
+  .streets { margin-top: 1rem; border-bottom: var(--rule); padding-bottom: .75rem; }
+
+  .streets summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: .25rem 0;
+  }
+
+  .streets summary:focus-visible { outline: 3px solid var(--comingled); outline-offset: 2px; }
+
+  .streets h3 {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    margin: 1.25rem 0 .5rem;
+    padding-left: .6rem;
+    border-left: .5rem solid var(--zone, var(--garbage));
+  }
+
+  .streets ul {
+    columns: 3 11rem;
+    column-gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: .9rem;
+  }
+
+  .streets li { break-inside: avoid; padding: .1rem 0; }
+
+  .streets p { font-size: .9rem; margin: 0 0 .5rem; max-width: 40rem; }
 </style>
 </head>
 <body>
@@ -461,6 +497,220 @@
     <iframe src="map.html" title="Map of Village of Ossining streets by collection zone"></iframe>
     <button type="button" class="map-cover" aria-label="Use the map"><span>Tap to explore the map</span></button>
   </div>
+  <!-- streets:start -->
+  <details class="streets">
+    <summary>All streets by zone</summary>
+    <div class="street-zone" style="--zone: var(--zone-1);">
+      <h3>Zone 1</h3>
+      <ul>
+        <li>Academy Place</li>
+        <li>Acker Avenue</li>
+        <li>Agate Avenue</li>
+        <li>Albany Post Road</li>
+        <li>Ann Street</li>
+        <li>Aqueduct Street</li>
+        <li>Audubon Drive</li>
+        <li>Barlow Lane</li>
+        <li>Beach Road</li>
+        <li>Brandreth Street</li>
+        <li>Briarcliff Drive South</li>
+        <li>Broad Avenue</li>
+        <li>Broad Street</li>
+        <li>Broadway</li>
+        <li>Brooke Club Drive</li>
+        <li>Cedar Lane (odd nos. to 175 only; even side is Town)</li>
+        <li>Cedar Lane Terrace</li>
+        <li>Cedar Place</li>
+        <li>Central Avenue</li>
+        <li>Charter Circle</li>
+        <li>Church Street</li>
+        <li>Cortlandt Place</li>
+        <li>Croton Street</li>
+        <li>Dogwood Lane</li>
+        <li>Edwards Street</li>
+        <li>Emwilton Place</li>
+        <li>Everett Avenue</li>
+        <li>Fairview Place</li>
+        <li>Finnegan Place</li>
+        <li>First Street</li>
+        <li>Fuller Road</li>
+        <li>Geneva Road</li>
+        <li>Gilbert Park</li>
+        <li>Hamilton Avenue</li>
+        <li>Havell Street</li>
+        <li>Hill Street</li>
+        <li>Hillside Terrace</li>
+        <li>Hudson Point Lane</li>
+        <li>Hudson Street</li>
+        <li>Hudson View Hill</li>
+        <li>Hunter Street</li>
+        <li>Independence Place</li>
+        <li>James Street</li>
+        <li>Jenkins Court</li>
+        <li>Kemeys Avenue</li>
+        <li>Lafayette Avenue</li>
+        <li>Leonard Street</li>
+        <li>Liberty Street</li>
+        <li>Lincoln Places</li>
+        <li>Madison Avenue</li>
+        <li>Maple Place</li>
+        <li>Market Street</li>
+        <li>Martin Road</li>
+        <li>Matilda Street</li>
+        <li>Meadowbrook Drive</li>
+        <li>Montgomery Street</li>
+        <li>Murray Lane</li>
+        <li>Nelson Avenue</li>
+        <li>North Highland Ave</li>
+        <li>North Malcolm St</li>
+        <li>North Water Street</li>
+        <li>Ogden Road</li>
+        <li>Piping Rock Drive</li>
+        <li>Priestly Street</li>
+        <li>Quimby Street</li>
+        <li>Revolutionary Road</li>
+        <li>Riverview Court</li>
+        <li>Rockledge Avenue</li>
+        <li>Sabrina Lane</li>
+        <li>Sandy Drive</li>
+        <li>Sarah Street</li>
+        <li>Scarborough Circle</li>
+        <li>Secor Road</li>
+        <li>Snowden Avenue</li>
+        <li>South Highland Ave</li>
+        <li>South Malcolm Street</li>
+        <li>South Street</li>
+        <li>South Water St</li>
+        <li>Spring Street</li>
+        <li>St. Paul&#x27;s Place</li>
+        <li>State Street</li>
+        <li>Steven Drive</li>
+        <li>Still Court</li>
+        <li>Van Cortlandt Avenue</li>
+        <li>Van Wyck Street</li>
+        <li>Vista Court</li>
+        <li>Waller Avenue</li>
+        <li>Washington Avenue</li>
+        <li>Water Street</li>
+        <li>Westerly Road</li>
+        <li>Westview Avenue</li>
+        <li>William Street</li>
+        <li>Willow Street</li>
+        <li>Wolden Road (nos. 29 to end)</li>
+      </ul>
+    </div>
+    <div class="street-zone" style="--zone: var(--zone-2);">
+      <h3>Zone 2</h3>
+      <ul>
+        <li>Amawalk Court</li>
+        <li>Americo Circle</li>
+        <li>Belle Avenue</li>
+        <li>Belleview Avenue</li>
+        <li>Birch Court</li>
+        <li>Birchbrook Road</li>
+        <li>Bradshaw Drive</li>
+        <li>Briarbrook Road</li>
+        <li>Brook Place</li>
+        <li>Brookville Avenue</li>
+        <li>Browning Drive</li>
+        <li>Butler Place</li>
+        <li>Calam Avenue</li>
+        <li>Campwoods Road</li>
+        <li>Charles Place</li>
+        <li>Churchill Street</li>
+        <li>Clinton Avenue</li>
+        <li>Collyer Drive</li>
+        <li>Croton Avenue</li>
+        <li>Croton Dam Road</li>
+        <li>Dale Avenue</li>
+        <li>Davids Lane</li>
+        <li>Denny Street</li>
+        <li>Donald Lane</li>
+        <li>Eastern Avenue</li>
+        <li>Eldridge Avenue</li>
+        <li>Elizabeth Street</li>
+        <li>Ellis Place</li>
+        <li>Ferris Place</li>
+        <li>First Avenue</li>
+        <li>Flavelle Place</li>
+        <li>Forest Avenue</li>
+        <li>Garden Street</li>
+        <li>Gates Avenue</li>
+        <li>Glen Street</li>
+        <li>Grandview Avenue</li>
+        <li>Iroquoise Road</li>
+        <li>John Street</li>
+        <li>Justamere Drive</li>
+        <li>Knoll View</li>
+        <li>Lee Avenue</li>
+        <li>Liberty Knolls</li>
+        <li>Lincoln Avenue</li>
+        <li>Linden Avenue</li>
+        <li>Main Street</li>
+        <li>Marble Place</li>
+        <li>Marshall Place</li>
+        <li>Maurice Avenue</li>
+        <li>Mohawk Road</li>
+        <li>Mohegan Road</li>
+        <li>Mundet Drive</li>
+        <li>Narragansett Ave</li>
+        <li>Navajo Lane</li>
+        <li>Noel Drive</li>
+        <li>Oak Hill Terrace</li>
+        <li>Oakbrook Road</li>
+        <li>Orchard Drive</li>
+        <li>Osage Drive East</li>
+        <li>Osage Drive West</li>
+        <li>Overton Road</li>
+        <li>Palmer Place</li>
+        <li>Park Avenue</li>
+        <li>Park Drive</li>
+        <li>Pershing Avenue</li>
+        <li>Pine Avenue</li>
+        <li>Pinebrook Road</li>
+        <li>Pleasantville Road</li>
+        <li>Pocantico Road</li>
+        <li>Prospect Avenue</li>
+        <li>Prospect Place</li>
+        <li>Pugsley Place</li>
+        <li>Ramapo Road</li>
+        <li>Ridgewood Avenue</li>
+        <li>Robert Place</li>
+        <li>Robin Street</li>
+        <li>Ryder Road</li>
+        <li>Second Avenue</li>
+        <li>Seneca Road</li>
+        <li>Sherman Place</li>
+        <li>Sherwood Avenue</li>
+        <li>Smith Drive</li>
+        <li>Sparta View</li>
+        <li>Spaulding Place</li>
+        <li>Spencer Place</li>
+        <li>Stephen Place</li>
+        <li>Stone Avenue</li>
+        <li>Sunset Drive</li>
+        <li>Susquehanna Road</li>
+        <li>Sutton Place</li>
+        <li>Terrace Avenue</li>
+        <li>Terrich Court</li>
+        <li>Third Avenue</li>
+        <li>Todd Place</li>
+        <li>Tompkins Avenue</li>
+        <li>Underhill Road</li>
+        <li>Upper Croton Ave</li>
+        <li>Ward Place</li>
+        <li>Watson Avenue</li>
+        <li>Wolden Road (nos. 1–25)</li>
+        <li>Yale Avenue</li>
+        <li>Yates Avenue</li>
+        <li>Yerks Lane</li>
+      </ul>
+    </div>
+    <h3>No Village pickup</h3>
+    <p>In the Town of Ossining: Bracken Road, Brookside Lane, Decker Road, Locust Road, McCord Road, Nicole Circle, Old Albany Post Road, Quakerbridge Road.</p>
+    <p>Private roads: Eagle Bay Drive, High Ridge Road, Mystic Drive, Pond View Lane.</p>
+  </details>
+  <!-- streets:end -->
   <p class="fine">Zones come from the Village's <a href="https://www.villageofossiningny.gov/public-works/pages/sanitation-recycling">published street list</a>.</p>
 </section>
 
