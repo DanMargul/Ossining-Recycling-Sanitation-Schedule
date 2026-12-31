@@ -5,6 +5,9 @@ on:
     branches: [main]
   schedule:
     - cron: "17 6 1 * *"
+    # December 30, 9:17 PM Eastern (cron is in UTC): switches the Print
+    # Calendar buttons to next year's calendar.
+    - cron: "17 2 31 12 *"
   workflow_dispatch:
 
 permissions:
@@ -30,11 +33,15 @@ jobs:
         run: |
           mkdir -p site
           cp index.html map.html robots.txt sitemap.xml site/
+          # The Print Calendar buttons open next year's calendar from 9 PM Eastern
+          # on December 30, which is 27 hours before the new year.
+          print_year=$(TZ=America/New_York date -d "+27 hours" +%Y)
           python ossining_calendar.py --out site
+          python ossining_calendar.py --year "$print_year" --out site
           python calendar_feed.py --out site
           python schedule_json.py --out site
           for zone in 1 2; do
-            cp "site/$(date +%Y)_calendar_zone_$zone.svg" "site/zone-$zone-calendar.svg"
+            cp "site/${print_year}_calendar_zone_$zone.svg" "site/zone-$zone-calendar.svg"
           done
       - uses: actions/upload-pages-artifact@v3
         with:
