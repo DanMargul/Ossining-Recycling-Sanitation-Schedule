@@ -4,7 +4,7 @@
 
 
 
-In 2023, I redesigned the sanitation and recycling calendar so that I could more easily use it. I wanted to address a few things about [the official calendar](https://www.villageofossiningny.gov/public-works/pages/sanitation-recycling):
+In 2023, I redesigned the sanitation and recycling calendar so that I could more easily use it. I wanted to address a few things about [the official calendar](https://www.villageofossiningny.gov/391/Sanitation-Recycling):
 
 - Depending on the street on which you live, you will have one of two schedules. But these two schedules are combined into one document, even as the calendars are mailed to our homes.
 - There is a list of holidays occupying space on the page, but this information is redundant as the calendar will visibly show, for instance, no trash collection on a holiday.
