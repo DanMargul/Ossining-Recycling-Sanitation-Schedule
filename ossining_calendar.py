@@ -108,7 +108,6 @@ def observed_holidays(year: int) -> frozenset[date]:
     labor_day = nth_weekday_of_month(year, 9, calendar.MONDAY, 1)
     thanksgiving = nth_weekday_of_month(year, 11, calendar.THURSDAY, 4)
     christmas = moved_off_weekend(date(year, 12, 25))
-    next_new_years_day = moved_off_weekend(date(year + 1, 1, 1))
 
     return frozenset(
         holiday
@@ -119,7 +118,6 @@ def observed_holidays(year: int) -> frozenset[date]:
             labor_day,
             thanksgiving,
             christmas,
-            next_new_years_day,
         )
         if holiday.year == year
     )
@@ -132,9 +130,11 @@ def recycling_stream(wednesday: date) -> Pickup:
     return Pickup.METAL_PLASTIC_GLASS
 
 
-def wednesday_of_row(month: Month, row: list[int]) -> date:
+def full_week_of_row(month: Month, row: list[int]) -> list[date]:
+    """Monday to Friday, including days that fall in a neighbouring month."""
     column, day = next((i, day) for i, day in enumerate(row) if day)
-    return month.date_of(day) + timedelta(days=WEDNESDAY - column)
+    monday = month.date_of(day) - timedelta(days=column)
+    return [monday + timedelta(days=offset) for offset in range(WEEKDAYS_PER_ROW)]
 
 
 def without_large_items(pickup: Pickup | None) -> Pickup | None:
@@ -149,26 +149,24 @@ def week_pickups(
     zone: int,
     holidays: frozenset[date],
 ) -> list[Pickup | None]:
-    normal_week = list(NORMAL_WEEK_BY_ZONE[zone])
-    normal_week[WEDNESDAY] = recycling_stream(wednesday_of_row(month, row))
+    week = full_week_of_row(month, row)
+    pickups = list(NORMAL_WEEK_BY_ZONE[zone])
+    pickups[WEDNESDAY] = recycling_stream(week[WEDNESDAY])
 
-    closed_days = [bool(day) and month.date_of(day) in holidays for day in row]
-    if not any(closed_days):
-        return [pickup if day else None for pickup, day in zip(normal_week, row)]
+    # Shift the whole week before trimming it to this month: a holiday on
+    # May 31 also moves the collections on June 1 to 4.
+    if any(day in holidays for day in week):
+        pending = [
+            without_large_items(pickup) for pickup in pickups if pickup is not None
+        ]
+        working_days = [
+            column for column, day in enumerate(week) if day not in holidays
+        ]
+        pickups = [None] * WEEKDAYS_PER_ROW
+        for column, pickup in zip(working_days, pending):
+            pickups[column] = pickup
 
-    pending = [
-        without_large_items(pickup)
-        for pickup, day in zip(normal_week, row)
-        if day and pickup is not None
-    ]
-    working_days = [
-        column for column, day in enumerate(row) if day and not closed_days[column]
-    ]
-
-    shifted: list[Pickup | None] = [None] * WEEKDAYS_PER_ROW
-    for column, pickup in zip(working_days, pending):
-        shifted[column] = pickup
-    return shifted
+    return [pickup if day else None for pickup, day in zip(pickups, row)]
 
 
 def month_pickups(

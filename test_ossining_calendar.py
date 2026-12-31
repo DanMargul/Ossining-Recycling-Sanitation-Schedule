@@ -122,7 +122,7 @@ def test_weekend_holidays_move_to_the_nearest_weekday():
     holidays_2021 = observed_holidays(2021)
     assert date(2021, 7, 5) in holidays_2021
     assert date(2021, 12, 24) in holidays_2021
-    assert date(2021, 12, 31) in holidays_2021
+    assert date(2021, 12, 31) not in holidays_2021
 
 
 def test_february_length_follows_the_leap_year():
@@ -140,3 +140,32 @@ def test_grid_holds_every_weekday_and_nothing_else(year):
             if date(year, index, day).weekday() < 5
         ]
         assert days_in_grid(Month(index, year)) == weekdays
+
+
+@pytest.mark.parametrize(
+    "zone, expected",
+    [
+        (1, [OFF, GARBAGE, YARD, COMINGLED, GARBAGE]),
+        (2, [OFF, YARD, GARBAGE, COMINGLED, GARBAGE]),
+    ],
+)
+def test_a_holiday_shifts_the_days_that_fall_in_the_next_month(zone, expected):
+    schedule = year_pickups(2027, zone)
+    memorial_day_week = [date(2027, 5, 31), *(date(2027, 6, day) for day in range(1, 5))]
+    assert [schedule.get(day) for day in memorial_day_week] == expected
+
+
+def test_observed_holidays_2027():
+    assert observed_holidays(2027) == {
+        date(2027, 1, 1),
+        date(2027, 5, 31),
+        date(2027, 7, 5),
+        date(2027, 9, 6),
+        date(2027, 11, 25),
+        date(2027, 12, 24),
+    }
+
+
+def test_a_saturday_new_years_day_does_not_close_december_31():
+    assert year_pickups(2027, zone=1)[date(2027, 12, 30)] == LARGE_METAL
+    assert year_pickups(2027, zone=2)[date(2027, 12, 31)] == LARGE_METAL
